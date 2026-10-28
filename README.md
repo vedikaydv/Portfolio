@@ -120,3 +120,4 @@ Open `src/components/FunFacts.jsx`:
 - [x] **Interactive Modals:** Clicking "Explore Project" on project cards opens the detailed project modal.
 - [x] **Reduced Motion:** When system prefers reduced motion, animations are disabled cleanly.
 - [x] **Dynamic Year:** Footer updates the copyright year automatically.
+
