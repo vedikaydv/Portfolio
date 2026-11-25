@@ -1,48 +1,48 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
-import { StarDoodle, SparkleDoodle, StampBadge } from './Doodles';
+import { StarDoodle, SparkleDoodle } from './Doodles';
 
 export default function Education() {
   const educationMilestones = [
     {
       type: "current",
-      degree: "Bachelor of Technology / Science in Computer Science",
-      institution: "[Your University / College Name Here]",
-      timeline: "[2023 – Present / Expected Graduation]",
-      statusBadge: "CURRENTLY PURSUING",
-      description: "Building foundational and practical knowledge in computer science, software engineering principles, algorithms, and web technologies.",
+      degree: "B.Tech in Computer Science",
+      institution: "Newton School of Technology, D.Y. Patil College of Engineering",
+      timeline: "2026 – 2030",
+      statusBadge: "PURSUING (1ST YEAR)",
+      description: "Building strong foundations in computer science, software engineering principles, algorithms, and modern web technologies.",
       highlights: [
-        "Core: Data Structures, Algorithms & Problem Solving",
-        "Web Foundations: HTML, CSS & Responsive Design",
-        "Exploring Modern Developer Tools & Collaborative Projects"
+        "Core Computer Science & Programming Fundamentals",
+        "Full-Stack Web Development & Modern Developer Tools",
+        "Hands-on Collaborative Projects & System Exploration"
       ],
       note: "excited for every semester's new challenges 🎒"
     },
     {
       type: "past",
-      degree: "Higher Secondary / Pre-University Education",
-      institution: "[Your High School / Junior College Name Here]",
-      timeline: "[Year – Year]",
+      degree: "Higher Secondary Education (Class XII)",
+      institution: "Lotus Convent School, Bangred",
+      timeline: "Completed 2026",
       statusBadge: "COMPLETED",
-      description: "Completed secondary education with a focus on Science, Mathematics, and Computer Science fundamentals.",
+      description: "Completed higher secondary education with a focused curriculum in Science and Mathematics.",
       highlights: [
         "Focus on Mathematics & Analytical Thinking",
-        "Early fascination with programming & technology"
+        "Developing strong quantitative and reasoning skills"
       ],
-      note: "where the curiosity for tech started 🌟"
+      note: "deepening interest in science & computing 🌟"
     },
     {
-      type: "future",
-      degree: "Continuous Learning & Certifications",
-      institution: "Online Platforms & Industry Workshops (e.g. Coursera, edX, etc.)",
-      timeline: "Ongoing Journey",
-      statusBadge: "IN PROGRESS & FUTURE GOALS",
-      description: "Dedicated to continuous self-improvement through online coursework, hackathon challenges, and technical certifications.",
+      type: "past",
+      degree: "Secondary Education (Class X)",
+      institution: "St. Thomas Higher Secondary School, Barnagar",
+      timeline: "Completed 2024",
+      statusBadge: "COMPLETED",
+      description: "Completed secondary education with solid academic foundations and an early curiosity for technology.",
       highlights: [
-        "Expanding Frontend & Modern Web frameworks",
-        "Exploring AI systems, Data Analysis, and Open Source"
+        "Foundational Academics & Science Principles",
+        "Early curiosity for technology and creative exploration"
       ],
-      note: "always learning something fresh 🚀"
+      note: "where the curiosity for tech started 🚀"
     }
   ];
 
@@ -130,18 +130,7 @@ export default function Education() {
             })}
           </div>
         </div>
-
-        {/* Informative placeholder helper banner */}
-        <ScrollReveal delay={350}>
-          <div className="education-customizer-banner">
-            <span className="banner-icon">✏️</span>
-            <div className="banner-text">
-              <strong>Personalisation Note:</strong> The education cards above contain editable placeholders. You can easily update your college name, degree, and dates anytime in <code>src/components/Education.jsx</code>.
-            </div>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );
 }
-

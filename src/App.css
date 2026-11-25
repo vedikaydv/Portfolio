@@ -2065,3 +2065,110 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   14. WorldQuant Certificates Gallery & Custom Extras
+   -------------------------------------------------------------------------- */
+.cert-modal-card {
+  max-width: 760px;
+}
+
+.certificates-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 0 10px;
+}
+
+.certificate-item {
+  background: #F8FBFF;
+  border: 1.5px solid var(--soft-border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.certificate-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(120, 181, 245, 0.15);
+}
+
+.cert-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.cert-tier-badge {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.cert-zoom-btn {
+  font-size: 1.05rem;
+  color: var(--medium-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.cert-zoom-btn:hover {
+  color: var(--dark-navy);
+  text-decoration: underline;
+}
+
+.certificate-img-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(25, 54, 91, 0.1);
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.certificate-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.cert-caption {
+  margin-top: 10px;
+  font-size: 1.05rem;
+  color: var(--navy-muted);
+  text-align: center;
+}
+
+/* Hobbies pills in Beyond the Code */
+.fact-hobbies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.fact-hobby-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #F0F7FF;
+  border: 1px solid var(--soft-border);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: var(--dark-navy);
+  font-weight: 500;
+  width: fit-content;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.fact-hobby-pill:hover {
+  transform: translateX(4px);
+  background: #E3EFFF;
+}
+
+.hobby-emoji {
+  font-size: 1.15rem;
+}

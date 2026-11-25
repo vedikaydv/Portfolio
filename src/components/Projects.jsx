@@ -1,9 +1,31 @@
 import React, { useState } from 'react';
 import ScrollReveal from './ScrollReveal';
-import { StarDoodle, SparkleDoodle, PaperAirplane, PaperClip } from './Doodles';
+import { StarDoodle, SparkleDoodle } from './Doodles';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showWorldQuantModal, setShowWorldQuantModal] = useState(false);
+
+  const certificates = [
+    {
+      level: "Gold Level",
+      badge: "🥇 GOLD LEVEL",
+      image: "/certificates/cert1.png",
+      description: "In recognition for reaching Gold Level in the WorldQuant Challenge®"
+    },
+    {
+      level: "Silver Level",
+      badge: "🥈 SILVER LEVEL",
+      image: "/certificates/cert2.png",
+      description: "In recognition for reaching Silver Level in the WorldQuant Challenge®"
+    },
+    {
+      level: "Bronze Level",
+      badge: "🥉 BRONZE LEVEL",
+      image: "/certificates/cert3.png",
+      description: "In recognition for reaching Bronze Level in the WorldQuant Challenge®"
+    }
+  ];
 
   const projects = [
     {
@@ -38,8 +60,6 @@ export default function Projects() {
           <circle cx="160" cy="48" r="3.5" fill="#FFFFFF" />
         </svg>
       ),
-      githubUrl: null, // Placeholder: replace with repository URL if available
-      demoUrl: null,   // Placeholder: replace with live demo URL if available
       extendedDetails: "Designed to eliminate redundant municipal processing. When residents report identical road damages, leaks, or streetlight failures, StreetSignal clusters them geographically and chronologically to route tasks directly to designated response teams."
     },
     {
@@ -73,8 +93,6 @@ export default function Projects() {
           <path d="M140 40 L143 48 L151 51 L143 54 L140 62 L137 54 L129 51 L137 48 Z" fill="#78B5F5" />
         </svg>
       ),
-      githubUrl: null,
-      demoUrl: null,
       extendedDetails: "Aims to bridge public-service skill gaps by continuously analyzing individual learning histories against ministry standards, generating bite-sized practice MCQs dynamically from any textbook or policy PDF."
     },
     {
@@ -106,11 +124,19 @@ export default function Projects() {
           <text x="240" y="121" fill="#19365B" fontSize="11" fontWeight="bold" textAnchor="middle">α = Signal</text>
         </svg>
       ),
-      githubUrl: null,
-      demoUrl: null,
       extendedDetails: "Focused on understanding quantitative methodologies: formulating mathematical hypotheses, calculating Sharpe ratios, minimizing turnover, and evaluating backtest simulations on financial datasets."
     }
   ];
+
+  const handleExploreProject = (project) => {
+    if (project.id === 'sih-platform') {
+      window.open('/SIH_2026_Code_Bilders_AI_Learning_Platform.pdf', '_blank', 'noopener,noreferrer');
+    } else if (project.id === 'worldquant-brain') {
+      setShowWorldQuantModal(true);
+    } else {
+      setSelectedProject(project);
+    }
+  };
 
   return (
     <section id="projects" className="section-wrapper projects-section">
@@ -182,25 +208,26 @@ export default function Projects() {
                     <button
                       type="button"
                       className="btn-project-view"
-                      onClick={() => setSelectedProject(project)}
-                      aria-label={`View full details of ${project.title}`}
+                      onClick={() => handleExploreProject(project)}
+                      aria-label={`Explore ${project.title}`}
                     >
                       <span>Explore Project</span>
                       <span className="action-icon">✦</span>
                     </button>
 
                     <div className="project-link-placeholders">
-                      <button 
-                        type="button"
+                      <a 
+                        href="https://github.com/vedikaydv"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="btn-link-icon" 
-                        title="GitHub Link (Editable placeholder in Projects.jsx)"
-                        onClick={() => alert(`GitHub link for "${project.title}" can be added in src/components/Projects.jsx when you have a repository!`)}
-                        aria-label="GitHub Repository"
+                        title="GitHub Profile"
+                        aria-label="GitHub Profile"
                       >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                         </svg>
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -242,17 +269,78 @@ export default function Projects() {
                     Vedika is continually turning creative sparks into code.
                   </span>
                 </div>
-
-                <div className="placeholder-add-helper handwritten">
-                  <span>~ Add your next project inside <code>src/components/Projects.jsx</code>!</span>
-                </div>
               </div>
             </article>
           </ScrollReveal>
         </div>
       </div>
 
-      {/* Project Details Modal */}
+      {/* WorldQuant Brain Certificates Modal */}
+      {showWorldQuantModal && (
+        <div className="project-modal-backdrop" onClick={() => setShowWorldQuantModal(false)}>
+          <div 
+            className="project-modal-card paper-card cert-modal-card" 
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wq-modal-title"
+          >
+            <div className="washi-tape-strip tape-top-center"></div>
+            
+            <button 
+              className="modal-close-btn" 
+              onClick={() => setShowWorldQuantModal(false)}
+              aria-label="Close certificates modal"
+            >
+              ✕
+            </button>
+
+            <div className="modal-header">
+              <span className="scrapbook-sticker">✦ WORLDQUANT CHALLENGE®</span>
+              <h3 id="wq-modal-title" className="modal-title">WorldQuant BRAIN Certificates</h3>
+              <p className="modal-text" style={{ marginTop: '6px' }}>
+                Certificates of Accomplishment awarded to <strong>Vedika Yadav</strong> in recognition of reaching Gold, Silver, and Bronze levels in the WorldQuant Challenge®.
+              </p>
+            </div>
+
+            {/* 3 Certificates Showcase */}
+            <div className="certificates-gallery">
+              {certificates.map((cert, cIdx) => (
+                <div key={cIdx} className="certificate-item paper-card">
+                  <div className="cert-badge-row">
+                    <span className="scrapbook-sticker cert-tier-badge">{cert.badge}</span>
+                    <a 
+                      href={cert.image} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="cert-zoom-btn handwritten"
+                    >
+                      View Full Size ↗
+                    </a>
+                  </div>
+                  <div className="certificate-img-wrapper">
+                    <img 
+                      src={cert.image} 
+                      alt={`Vedika Yadav - ${cert.level} Certificate`}
+                      className="certificate-image"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="cert-caption handwritten">{cert.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="modal-footer-notice" style={{ marginTop: '20px' }}>
+              <span className="handwritten">
+                💡 Authorized and presented by Nitish Maini, Chief Strategy Officer of WorldQuant.
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Standard Project Details Modal (for StreetSignal) */}
       {selectedProject && (
         <div className="project-modal-backdrop" onClick={() => setSelectedProject(null)}>
           <div 
@@ -296,7 +384,7 @@ export default function Projects() {
 
               <div className="modal-footer-notice">
                 <span className="handwritten">
-                  💡 Note: Repository links or live demonstrations can be plugged in when ready.
+                  💡 Designed with urban civic engagement and rapid clustering in mind.
                 </span>
               </div>
             </div>
@@ -306,4 +394,3 @@ export default function Projects() {
     </section>
   );
 }
-

@@ -10,10 +10,8 @@ export default function Navbar() {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'education', label: 'Education' },
-    { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
-    { id: 'achievements', label: 'Achievements' },
-    { id: 'fun-facts', label: 'Fun Facts' },
+    { id: 'fun-facts', label: 'Beyond the Code' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -156,4 +154,3 @@ export default function Navbar() {
     </header>
   );
 }
-

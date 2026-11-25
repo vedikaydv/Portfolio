@@ -1,22 +1,9 @@
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
-import { StarDoodle, SparkleDoodle, CloudDoodle, HeartDoodle } from './Doodles';
+import { StarDoodle, SparkleDoodle, CloudDoodle } from './Doodles';
 
 export default function FunFacts() {
   const facts = [
-    {
-      title: "Loves Exploring New Things",
-      subtitle: "The thrill of discovery",
-      description: "Whether it is discovering an unexpected software architecture, learning a new concept, or exploring creative design ideas, I'm energized by the journey into uncharted territories.",
-      tag: "CONFIRMED FACT",
-      icon: (
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#19365B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" stroke="#78B5F5" strokeWidth="2"></circle>
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#D9EBFF"></polygon>
-        </svg>
-      ),
-      note: "always looking at things from fresh angles 🧭"
-    },
     {
       title: "Enjoys Learning & Discovering Ideas",
       subtitle: "Curiosity in motion",
@@ -28,34 +15,28 @@ export default function FunFacts() {
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
         </svg>
       ),
+      hobbies: null,
       note: "a lifelong learner at heart 💡"
     },
     {
-      title: "[Your Favorite Hobby or Interest]",
-      subtitle: "Editable scrapbook slot",
-      description: "Reserved for your favorite pastime! For instance: reading tech blogs, sketching doodles, listening to podcasts, photography, or your favorite weekend activity.",
-      tag: "CUSTOMIZABLE SLOT",
+      title: "Favourite Hobbies & Interests",
+      subtitle: "Beyond the screen",
+      description: "When I step away from code and study notes, I love activities that bring rhythm, energy, and joy into my everyday life.",
+      tag: "HOBBIES & JOY",
       icon: (
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#78B5F5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#19365B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" stroke="#78B5F5" strokeWidth="2"></circle>
+          <path d="M8 12a4 4 0 0 0 8 0" stroke="#19365B" strokeWidth="1.8" strokeLinecap="round"></path>
+          <circle cx="9" cy="9" r="1" fill="#19365B"></circle>
+          <circle cx="15" cy="9" r="1" fill="#19365B"></circle>
         </svg>
       ),
-      note: "add what brings you joy in FunFacts.jsx 🎨"
-    },
-    {
-      title: "[Your Favorite Creative Activity]",
-      subtitle: "Editable scrapbook slot",
-      description: "Another open slot ready for you to share a book recommendation, favorite music playlist while coding, or a personal fun trivia tidbit with visitors.",
-      tag: "CUSTOMIZABLE SLOT",
-      icon: (
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#78B5F5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
-      ),
-      note: "share a piece of your personality ✨"
+      hobbies: [
+        { label: "Playing Basketball", icon: "🏀" },
+        { label: "Dancing", icon: "💃" },
+        { label: "Listening to Music", icon: "🎧" }
+      ],
+      note: "energy, rhythm & creativity ✨"
     }
   ];
 
@@ -83,35 +64,44 @@ export default function FunFacts() {
 
         {/* Fun Facts Cards Grid */}
         <div className="fun-facts-grid">
-          {facts.map((fact, idx) => {
-            const isPlaceholder = fact.tag.includes('CUSTOMIZABLE');
-            return (
-              <ScrollReveal key={idx} delay={idx * 120} direction="up">
-                <div className={`fact-card paper-card ${isPlaceholder ? 'fact-card-placeholder' : ''}`}>
-                  <div className="washi-tape-strip tape-top-center"></div>
+          {facts.map((fact, idx) => (
+            <ScrollReveal key={idx} delay={idx * 150} direction="up">
+              <div className="fact-card paper-card">
+                <div className="washi-tape-strip tape-top-center"></div>
 
-                  <div className="fact-top-row">
-                    <div className="fact-icon-wrapper">
-                      {fact.icon}
-                    </div>
-                    <span className="fact-tag scrapbook-sticker">
-                      ✦ {fact.tag}
-                    </span>
+                <div className="fact-top-row">
+                  <div className="fact-icon-wrapper">
+                    {fact.icon}
                   </div>
-
-                  <h3 className="fact-title">{fact.title}</h3>
-                  <span className="fact-subtitle handwritten">{fact.subtitle}</span>
-                  <p className="fact-description">{fact.description}</p>
-
-                  <div className="fact-footer">
-                    <span className="fact-note handwritten">
-                      ~ {fact.note}
-                    </span>
-                  </div>
+                  <span className="fact-tag scrapbook-sticker">
+                    ✦ {fact.tag}
+                  </span>
                 </div>
-              </ScrollReveal>
-            );
-          })}
+
+                <h3 className="fact-title">{fact.title}</h3>
+                <span className="fact-subtitle handwritten">{fact.subtitle}</span>
+                <p className="fact-description">{fact.description}</p>
+
+                {/* Hobbies list if present */}
+                {fact.hobbies && (
+                  <div className="fact-hobbies-list">
+                    {fact.hobbies.map((hobby, hIdx) => (
+                      <span key={hIdx} className="fact-hobby-pill">
+                        <span className="hobby-emoji">{hobby.icon}</span>
+                        <span className="hobby-text">{hobby.label}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="fact-footer">
+                  <span className="fact-note handwritten">
+                    ~ {fact.note}
+                  </span>
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
 
         {/* Cute Scrapbook Doodles Banner */}
@@ -132,4 +122,3 @@ export default function FunFacts() {
     </section>
   );
 }
-

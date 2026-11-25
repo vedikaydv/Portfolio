@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
 import ScrollReveal from './ScrollReveal';
-import { PaperAirplane, StarDoodle, SparkleDoodle, StampBadge, HeartDoodle } from './Doodles';
+import { PaperAirplane, StarDoodle, SparkleDoodle, HeartDoodle } from './Doodles';
 
 export default function Contact() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  // Customizable contact placeholders
   const socialLinks = {
-    github: "https://github.com/",       // Replace with your GitHub profile link
-    linkedin: "https://linkedin.com/in/", // Replace with your LinkedIn profile link
-    email: "your.email@example.com"       // Replace with your real email address
+    github: "https://github.com/vedikaydv",
+    linkedin: "https://www.linkedin.com/in/vedika-yadav-561b69409/",
+    email: "mailto:vedikayadav315@gmail.com"
   };
 
   const handleSubmit = (e) => {
@@ -110,20 +109,20 @@ export default function Contact() {
                 </a>
 
                 <a 
-                  href={`mailto:${socialLinks.email}`}
+                  href={socialLinks.email}
                   className="social-btn email-btn"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
-                  <span>Email (Click to Mail)</span>
+                  <span>Email (vedikayadav315@gmail.com)</span>
                   <span className="ext-icon">✉</span>
                 </a>
               </div>
 
               <div className="contact-note-footer handwritten">
-                <span>✦ Customize your URLs in <code>src/components/Contact.jsx</code></span>
+                <span>✦ Looking forward to connecting and creating together!</span>
               </div>
             </div>
           </ScrollReveal>
@@ -213,4 +212,3 @@ export default function Contact() {
     </section>
   );
 }
-
