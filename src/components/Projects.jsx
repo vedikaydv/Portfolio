@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
 import { StarDoodle, SparkleDoodle } from './Doodles';
+import { projectsData, achievementsData } from '../data/projects';
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [expandedDetails, setExpandedDetails] = useState({
+    streetsignal: true,
+    'sih-platform': true
+  });
   const [showWorldQuantModal, setShowWorldQuantModal] = useState(false);
   const [showHacktoberfestModal, setShowHacktoberfestModal] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setSelectedProject(null);
         setShowWorldQuantModal(false);
         setShowHacktoberfestModal(false);
       }
@@ -18,6 +21,13 @@ export default function Projects() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const toggleDetails = (projectId) => {
+    setExpandedDetails((prev) => ({
+      ...prev,
+      [projectId]: !prev[projectId]
+    }));
+  };
 
   const certificates = [
     {
@@ -40,19 +50,9 @@ export default function Projects() {
     }
   ];
 
-  const projects = [
-    {
-      id: 'streetsignal',
-      title: 'StreetSignal',
-      category: 'Complaint Management / Hackathon Project',
-      tag: 'Hackathon Concept',
-      badge: '🏆 Built at Hacktoberfest',
-      description: "Built during the Hacktoberfest hackathon, StreetSignal helps cities make sense of residents' complaints by grouping related reports, identifying common issues, showing locations and timelines, and suggesting the team responsible for handling each issue.",
-      keyHighlight: "Connects fragmented multiple complaints into one unified, trackable issue for rapid municipal resolution.",
-      tags: ['Complaint Aggregation', 'Issue Clustering', 'Smart Urban Tech'],
-      rotation: '-1.5deg',
-      tape: 'tape-top-left',
-      illustration: (
+  const getIllustration = (projectId) => {
+    if (projectId === 'streetsignal') {
+      return (
         <svg viewBox="0 0 320 180" className="project-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="320" height="180" fill="#F0F7FF" rx="8" />
           {/* City Grid Roads */}
@@ -73,20 +73,10 @@ export default function Projects() {
           <path d="M160 38 C153 38 148 43 148 50 C148 58 160 70 160 70 C160 70 172 58 172 50 C172 43 167 38 160 38 Z" fill="#78B5F5" stroke="#19365B" strokeWidth="1.5" />
           <circle cx="160" cy="48" r="3.5" fill="#FFFFFF" />
         </svg>
-      ),
-      extendedDetails: "Designed to eliminate redundant municipal processing. When residents report identical road damages, leaks, or streetlight failures, StreetSignal clusters them geographically and chronologically to route tasks directly to designated response teams."
-    },
-    {
-      id: 'sih-platform',
-      title: 'SIH 2026 — AI-Enabled Learning Platform',
-      category: 'AI / Education / Hackathon Project',
-      tag: 'Smart India Hackathon',
-      description: "An AI-enabled learning platform concept designed to identify competency gaps, recommend personalized training, integrate with the iGOT Karmayogi ecosystem, and generate quizzes and multiple-choice questions from uploaded learning materials.",
-      keyHighlight: "Automates quiz generation from lecture notes while aligning skill development with competency frameworks.",
-      tags: ['AI Learning', 'iGOT Karmayogi Concept', 'Automated Quiz Gen'],
-      rotation: '1.2deg',
-      tape: 'tape-top-right',
-      illustration: (
+      );
+    }
+    if (projectId === 'sih-platform') {
+      return (
         <svg viewBox="0 0 320 180" className="project-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="320" height="180" fill="#F0F7FF" rx="8" />
           {/* AI Neural / Network Graphic */}
@@ -106,50 +96,9 @@ export default function Projects() {
           {/* Floating Sparkles */}
           <path d="M140 40 L143 48 L151 51 L143 54 L140 62 L137 54 L129 51 L137 48 Z" fill="#78B5F5" />
         </svg>
-      ),
-      extendedDetails: "Aims to bridge public-service skill gaps by continuously analyzing individual learning histories against ministry standards, generating bite-sized practice MCQs dynamically from any textbook or policy PDF."
-    },
-    {
-      id: 'worldquant-brain',
-      title: 'WorldQuant BRAIN',
-      category: 'Quantitative Research / Learning',
-      tag: 'Exploratory Research',
-      description: "A learning journey exploring quantitative research, alpha signals, simulations, and the evaluation of trading strategies using performance metrics.",
-      keyHighlight: "Deep dive into financial math, data modeling, alpha generation, and backtesting quantitative signals.",
-      tags: ['Alpha Signals', 'Simulations', 'Quantitative Modeling'],
-      rotation: '-1deg',
-      tape: 'tape-top-center',
-      illustration: (
-        <svg viewBox="0 0 320 180" className="project-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="320" height="180" fill="#F0F7FF" rx="8" />
-          {/* Coordinate axes */}
-          <line x1="45" y1="140" x2="275" y2="140" stroke="#19365B" strokeWidth="1.5" strokeLinecap="round" />
-          <line x1="45" y1="30" x2="45" y2="140" stroke="#19365B" strokeWidth="1.5" strokeLinecap="round" />
-          {/* Performance Sine Wave Curve */}
-          <path d="M45 110 C 80 135, 110 50, 150 90 C 190 130, 220 40, 275 55" stroke="#78B5F5" strokeWidth="3" strokeLinecap="round" fill="none" />
-          {/* Benchmark line */}
-          <line x1="45" y1="95" x2="275" y2="80" stroke="#A9D1FF" strokeWidth="1.5" strokeDasharray="4 4" />
-          {/* Highlight Points */}
-          <circle cx="150" cy="90" r="5" fill="#FFFFFF" stroke="#19365B" strokeWidth="2" />
-          <circle cx="220" cy="40" r="5" fill="#FFFFFF" stroke="#78B5F5" strokeWidth="2" />
-          <circle cx="275" cy="55" r="5" fill="#78B5F5" stroke="#19365B" strokeWidth="2" />
-          {/* Alpha indicator sticker */}
-          <rect x="210" y="105" width="60" height="24" rx="4" fill="#D9EBFF" stroke="#78B5F5" strokeWidth="1" />
-          <text x="240" y="121" fill="#19365B" fontSize="11" fontWeight="bold" textAnchor="middle">α = Signal</text>
-        </svg>
-      ),
-      extendedDetails: "Focused on understanding quantitative methodologies: formulating mathematical hypotheses, calculating Sharpe ratios, minimizing turnover, and evaluating backtest simulations on financial datasets."
+      );
     }
-  ];
-
-  const handleExploreProject = (project) => {
-    if (project.id === 'sih-platform') {
-      window.open('/SIH_2026_Code_Bilders_AI_Learning_Platform.pdf', '_blank', 'noopener,noreferrer');
-    } else if (project.id === 'worldquant-brain') {
-      setShowWorldQuantModal(true);
-    } else {
-      setSelectedProject(project);
-    }
+    return null;
   };
 
   return (
@@ -169,105 +118,212 @@ export default function Projects() {
               </span>
             </h2>
             <p className="section-subtitle">
-              Each project is a chapter in my learning journey — from hackathons and system architectures to quantitative research.
+              Each project is a chapter in my learning journey — from hackathons and system architectures to civic tech and AI solutions.
             </p>
           </div>
         </ScrollReveal>
 
         {/* Polaroid Cards Grid */}
         <div className="projects-grid">
-          {projects.map((project, idx) => (
-            <ScrollReveal key={project.id} delay={idx * 140} direction="up">
-              <article 
-                className="project-polaroid polaroid-frame"
-                style={{ '--polaroid-rotate': project.rotation }}
-              >
-                <div className={`washi-tape-strip ${project.tape}`}></div>
+          {projectsData.map((project, idx) => {
+            const isExpanded = expandedDetails[project.id];
+            return (
+              <ScrollReveal key={project.id} delay={idx * 140} direction="up">
+                <article 
+                  className="project-polaroid polaroid-frame"
+                  style={{ '--polaroid-rotate': project.rotation }}
+                >
+                  <div className={`washi-tape-strip ${project.tape}`}></div>
 
-                {/* Top Category Badge */}
-                <div className="polaroid-meta-bar">
-                  <span className="project-category-badge scrapbook-sticker">
-                    ✦ {project.category}
-                  </span>
-                  {project.badge && (
-                    <span className="project-hackathon-badge scrapbook-sticker">
-                      {project.badge}
+                  {/* Top Category Badge */}
+                  <div className="polaroid-meta-bar">
+                    <span className="project-category-badge scrapbook-sticker">
+                      ✦ {project.category}
                     </span>
-                  )}
-                </div>
-
-                {/* Polaroid Visual Illustration Area */}
-                <div className="polaroid-photo-frame">
-                  {project.illustration}
-                  <div className="polaroid-inner-shadow"></div>
-                </div>
-
-                {/* Polaroid Content Area */}
-                <div className="polaroid-body">
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-
-                  {/* Highlight callout */}
-                  <div className="project-highlight-box">
-                    <span className="highlight-icon">💡</span>
-                    <span className="highlight-text">{project.keyHighlight}</span>
-                  </div>
-
-                  {/* Technology Tags */}
-                  <div className="project-tags-row">
-                    {project.tags.map((tag, tIdx) => (
-                      <span key={tIdx} className="project-tag-pill">
-                        #{tag}
+                    {project.badge && (
+                      <span className="project-hackathon-badge scrapbook-sticker">
+                        {project.badge}
                       </span>
-                    ))}
+                    )}
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="project-actions-row">
-                    <button
-                      type="button"
-                      className="btn-project-view"
-                      onClick={() => handleExploreProject(project)}
-                      aria-label={`Explore ${project.title}`}
-                    >
-                      <span>Explore Project</span>
-                      <span className="action-icon">✦</span>
-                    </button>
+                  {/* Polaroid Visual Illustration Area */}
+                  <div className="polaroid-photo-frame">
+                    {getIllustration(project.id)}
+                    <div className="polaroid-inner-shadow"></div>
+                  </div>
 
-                    <div className="project-link-placeholders">
-                      {project.id === 'streetsignal' && (
-                        <button
-                          type="button"
-                          className="btn-project-cert"
-                          onClick={() => setShowHacktoberfestModal(true)}
-                          title="View Hacktoberfest Certificate"
-                          aria-label="View Hacktoberfest Certificate"
-                        >
-                          <span className="cert-btn-icon">📜</span>
-                          <span>View Certificate</span>
-                        </button>
-                      )}
-                      <a 
-                        href="https://github.com/vedikaydv"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-link-icon" 
-                        title="GitHub Profile"
-                        aria-label="GitHub Profile"
+                  {/* Polaroid Content Area */}
+                  <div className="polaroid-body">
+                    <h3 className="project-title">{project.title}</h3>
+                    <p className="project-description">{project.description}</p>
+
+                    {/* Highlight callout */}
+                    <div className="project-highlight-box">
+                      <span className="highlight-icon">💡</span>
+                      <span className="highlight-text">{project.keyHighlight}</span>
+                    </div>
+
+                    {/* Technology Tags */}
+                    <div className="project-tags-row">
+                      {project.tags.map((tag, tIdx) => (
+                        <span key={tIdx} className="project-tag-pill">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Compact Project Details Panel (5 Required Pillars) */}
+                    <div className="project-details-container">
+                      <button
+                        type="button"
+                        className="btn-details-toggle"
+                        onClick={() => toggleDetails(project.id)}
+                        aria-expanded={isExpanded}
                       >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                      </a>
+                        <span className="toggle-label-wrap">
+                          <span className="toggle-icon">📌</span>
+                          <span className="toggle-title">Project Details & Architecture</span>
+                        </span>
+                        <span className={`toggle-chevron ${isExpanded ? 'rotated' : ''}`}>
+                          {isExpanded ? '▴ Hide' : '▾ View'}
+                        </span>
+                      </button>
+
+                      {isExpanded && (
+                        <div className="project-details-panel">
+                          {/* 1. Problem Statement */}
+                          <div className="project-detail-block">
+                            <div className="detail-block-header">
+                              <span className="detail-emoji">🎯</span>
+                              <span className="detail-heading">Problem Statement</span>
+                            </div>
+                            <p className="detail-body-text">{project.problemStatement}</p>
+                          </div>
+
+                          {/* 2. Solution Architecture */}
+                          <div className="project-detail-block">
+                            <div className="detail-block-header">
+                              <span className="detail-emoji">🏗️</span>
+                              <span className="detail-heading">Solution Architecture</span>
+                            </div>
+                            <p className="detail-body-text">{project.solutionArchitecture}</p>
+                          </div>
+
+                          {/* 3. Tech Stack */}
+                          <div className="project-detail-block">
+                            <div className="detail-block-header">
+                              <span className="detail-emoji">🛠️</span>
+                              <span className="detail-heading">Tech Stack</span>
+                            </div>
+                            <div className="tech-stack-pills-wrap">
+                              {project.techStack.map((tech, techIdx) => (
+                                <span key={techIdx} className="tech-stack-pill">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* 4. My Contribution */}
+                          <div className="project-detail-block">
+                            <div className="detail-block-header">
+                              <span className="detail-emoji">👤</span>
+                              <span className="detail-heading">My Individual Contribution</span>
+                            </div>
+                            <p className="detail-body-text">{project.myContribution}</p>
+                          </div>
+
+                          {/* 5. Repository link with documentation (omitted if null) */}
+                          {project.repoUrl && (
+                            <div className="project-detail-block">
+                              <div className="detail-block-header">
+                                <span className="detail-emoji">📂</span>
+                                <span className="detail-heading">Repository</span>
+                              </div>
+                              <div className="detail-repo-row">
+                                <a
+                                  href={project.repoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="detail-repo-link"
+                                >
+                                  <span>github.com/Hardikagg2008/The_Madhav_Matrix</span>
+                                  <span className="link-arrow">↗</span>
+                                </a>
+                                <span className="detail-repo-note handwritten">
+                                  (includes source code & technical documentation)
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="project-actions-row">
+                      {project.repoUrl ? (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-project-view"
+                          aria-label={`Explore ${project.title} on GitHub`}
+                        >
+                          <span>Explore Project</span>
+                          <span className="action-icon">↗</span>
+                        </a>
+                      ) : project.presentationUrl ? (
+                        <a
+                          href={project.presentationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-project-view"
+                          aria-label={`View ${project.title} presentation slide deck`}
+                        >
+                          <span>View Slide Deck</span>
+                          <span className="action-icon">↗</span>
+                        </a>
+                      ) : null}
+
+                      <div className="project-link-placeholders">
+                        {project.hasCertificate && (
+                          <button
+                            type="button"
+                            className="btn-project-cert"
+                            onClick={() => setShowHacktoberfestModal(true)}
+                            title="View Hacktoberfest Certificate"
+                            aria-label="View Hacktoberfest Certificate"
+                          >
+                            <span className="cert-btn-icon">📜</span>
+                            <span>View Certificate</span>
+                          </button>
+                        )}
+                        {project.repoUrl && (
+                          <a 
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-link-icon" 
+                            title="Project GitHub Repository"
+                            aria-label="Project GitHub Repository"
+                          >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+                </article>
+              </ScrollReveal>
+            );
+          })}
 
           {/* Reusable Placeholder Card: More projects coming soon */}
-          <ScrollReveal delay={450} direction="up">
+          <ScrollReveal delay={300} direction="up">
             <article className="project-polaroid polaroid-frame placeholder-polaroid" style={{ '--polaroid-rotate': '1.8deg' }}>
               <div className="washi-tape-strip tape-top-center"></div>
 
@@ -303,6 +359,63 @@ export default function Projects() {
               </div>
             </article>
           </ScrollReveal>
+        </div>
+
+        {/* Sub-section: Achievements */}
+        <div className="achievements-sub-section">
+          <ScrollReveal delay={100}>
+            <div className="sub-section-header">
+              <div className="section-tag">
+                <StarDoodle size={16} color="#78B5F5" />
+                <span>MILESTONES & RECOGNITION</span>
+              </div>
+              <h3 className="sub-section-title">
+                Achievements
+                <span className="title-doodle" aria-hidden="true">
+                  <SparkleDoodle size={22} color="#78B5F5" />
+                </span>
+              </h3>
+              <p className="sub-section-subtitle">
+                Verified competition achievements, hackathon participations, and learning milestones.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="achievements-cards-grid">
+            {achievementsData.map((item) => (
+              <ScrollReveal key={item.id} delay={120} direction="up">
+                <article className="achievement-card paper-card">
+                  <div className="washi-tape-strip tape-top-center"></div>
+
+                  <div className="achievement-card-top">
+                    <span className="scrapbook-sticker">{item.badge}</span>
+                    <span className="achievement-date handwritten">🗓️ {item.date}</span>
+                  </div>
+
+                  <h4 className="achievement-title">{item.title}</h4>
+                  <p className="achievement-desc">{item.description}</p>
+
+                  <div className="achievement-card-actions">
+                    <button
+                      type="button"
+                      className="btn-project-cert"
+                      onClick={() => {
+                        if (item.modalType === 'hacktoberfest') setShowHacktoberfestModal(true);
+                        if (item.modalType === 'worldquant') setShowWorldQuantModal(true);
+                      }}
+                      aria-label={`Verify ${item.title}`}
+                    >
+                      <span className="cert-btn-icon">📜</span>
+                      <span>{item.actionText}</span>
+                    </button>
+                    <span className="achievement-verified-tag handwritten">
+                      verified milestone ✓
+                    </span>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -366,74 +479,6 @@ export default function Projects() {
               <span className="handwritten">
                 💡 Authorized and presented by Nitish Maini, Chief Strategy Officer of WorldQuant.
               </span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Standard Project Details Modal (for StreetSignal) */}
-      {selectedProject && (
-        <div className="project-modal-backdrop" onClick={() => setSelectedProject(null)}>
-          <div 
-            className="project-modal-card paper-card" 
-            onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-          >
-            <div className="washi-tape-strip tape-top-center"></div>
-            
-            <button 
-              className="modal-close-btn" 
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close modal"
-            >
-              ✕
-            </button>
-
-            <div className="modal-header">
-              <span className="scrapbook-sticker">✦ {selectedProject.category}</span>
-              <h3 id="modal-title" className="modal-title">{selectedProject.title}</h3>
-            </div>
-
-            <div className="modal-illustration-container">
-              {selectedProject.illustration}
-            </div>
-
-            <div className="modal-body">
-              <h4 className="modal-subtitle">Project Overview</h4>
-              <p className="modal-text">{selectedProject.description}</p>
-
-              <h4 className="modal-subtitle" style={{ marginTop: '16px' }}>Core Innovation & Impact</h4>
-              <p className="modal-text">{selectedProject.extendedDetails}</p>
-
-              <div className="modal-tags">
-                {selectedProject.tags.map((tag, i) => (
-                  <span key={i} className="skill-topic-chip">#{tag}</span>
-                ))}
-              </div>
-
-              {selectedProject.id === 'streetsignal' && (
-                <div style={{ marginTop: '16px', display: 'flex', gap: '10px' }}>
-                  <button
-                    type="button"
-                    className="btn-project-cert"
-                    onClick={() => {
-                      setSelectedProject(null);
-                      setShowHacktoberfestModal(true);
-                    }}
-                  >
-                    <span className="cert-btn-icon">📜</span>
-                    <span>View Hacktoberfest Certificate</span>
-                  </button>
-                </div>
-              )}
-
-              <div className="modal-footer-notice">
-                <span className="handwritten">
-                  💡 Designed with urban civic engagement and rapid clustering in mind.
-                </span>
-              </div>
             </div>
           </div>
         </div>

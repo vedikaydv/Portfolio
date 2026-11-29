@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Skills from './components/Skills';
+import Contributions from './components/Contributions';
 import Education from './components/Education';
 import Projects from './components/Projects';
 import FunFacts from './components/FunFacts';
@@ -29,6 +31,8 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <About />
+        <Skills />
+        <Contributions />
         <Education />
         <Projects />
         <FunFacts />

@@ -8,7 +8,7 @@ export default function Education() {
       type: "current",
       degree: "B.Tech in Computer Science",
       institution: "Newton School of Technology, D.Y. Patil College of Engineering",
-      timeline: "2026 – 2030",
+      timeline: "Expected graduation: 2030",
       statusBadge: "PURSUING (1ST YEAR)",
       description: "Building strong foundations in computer science, software engineering principles, algorithms, and modern web technologies.",
       highlights: [
@@ -57,7 +57,7 @@ export default function Education() {
               <span>ACADEMIC PATH</span>
             </div>
             <h2 className="section-title">
-              My Learning Journey
+              Education
               <span className="title-doodle" aria-hidden="true">
                 <StarDoodle size={22} color="#78B5F5" />
               </span>

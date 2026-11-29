@@ -81,7 +81,7 @@ export default function About() {
 
             <div className="about-intro-content">
               <p className="about-lead-text">
-                I'm <strong>Vedika Yadav</strong>, a Computer Science student who enjoys exploring new ideas and learning new things. I believe every new experience is an opportunity to grow, discover something interesting, and challenge myself. I'm building my skills step by step and looking forward to turning what I learn into meaningful projects.
+                I'm <strong>Vedika Yadav</strong>, a first-year B.Tech Computer Science student at Newton School of Technology (D.Y. Patil College of Engineering), expected to graduate in 2030. My technical focus is full-stack web development and AI, and I enjoy turning ideas into working projects. I've built StreetSignal, a complaint-aggregation platform made at a hackathon, and I contribute to open-source work through the S&AI-Projects repository. I'm building my skills step by step and aiming to grow into a well-rounded full-stack and AI developer.
               </p>
 
               <div className="about-sticky-note handwritten">

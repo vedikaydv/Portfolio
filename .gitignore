@@ -1,4 +1,6 @@
-# Logs
+# Nested temporary clone
+Portfolio/
+
 logs
 *.log
 npm-debug.log*

@@ -9,6 +9,8 @@ export default function Navbar() {
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'contributions', label: 'Open Source' },
     { id: 'education', label: 'Education' },
     { id: 'projects', label: 'Projects' },
     { id: 'fun-facts', label: 'Beyond the Code' },
