@@ -1074,7 +1074,19 @@
 }
 
 .polaroid-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: 12px;
+}
+
+.project-hackathon-badge {
+  background: #FFFDF0;
+  border: 1.5px dashed #E5A824;
+  color: #7A5200;
+  font-weight: 700;
 }
 
 .polaroid-photo-frame {
@@ -1156,7 +1168,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
   border-top: 1px dashed var(--soft-border);
   padding-top: 14px;
 }
@@ -1182,9 +1195,38 @@
   transform: translateY(-2px);
 }
 
+.btn-project-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: var(--dark-navy);
+  border: 1.5px solid var(--soft-border);
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-project-cert:hover {
+  background: var(--bg-soft);
+  border-color: var(--medium-blue);
+  color: var(--medium-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(120, 181, 245, 0.2);
+}
+
+.cert-btn-icon {
+  font-size: 1rem;
+}
+
 .project-link-placeholders {
   display: flex;
+  align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .btn-link-icon {
@@ -2062,6 +2104,22 @@
 
   .radar-chips-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .btn-project-view, .btn-project-cert {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .project-link-placeholders {
+    width: 100%;
+    justify-content: center;
   }
 }
 

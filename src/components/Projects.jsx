@@ -1,10 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ScrollReveal from './ScrollReveal';
 import { StarDoodle, SparkleDoodle } from './Doodles';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [showWorldQuantModal, setShowWorldQuantModal] = useState(false);
+  const [showHacktoberfestModal, setShowHacktoberfestModal] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setShowWorldQuantModal(false);
+        setShowHacktoberfestModal(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const certificates = [
     {
@@ -33,7 +46,8 @@ export default function Projects() {
       title: 'StreetSignal',
       category: 'Complaint Management / Hackathon Project',
       tag: 'Hackathon Concept',
-      description: "StreetSignal helps cities make sense of residents' complaints by grouping related reports, identifying common issues, showing locations and timelines, and suggesting the team responsible for handling each issue.",
+      badge: '🏆 Built at Hacktoberfest',
+      description: "Built during the Hacktoberfest hackathon, StreetSignal helps cities make sense of residents' complaints by grouping related reports, identifying common issues, showing locations and timelines, and suggesting the team responsible for handling each issue.",
       keyHighlight: "Connects fragmented multiple complaints into one unified, trackable issue for rapid municipal resolution.",
       tags: ['Complaint Aggregation', 'Issue Clustering', 'Smart Urban Tech'],
       rotation: '-1.5deg',
@@ -175,6 +189,11 @@ export default function Projects() {
                   <span className="project-category-badge scrapbook-sticker">
                     ✦ {project.category}
                   </span>
+                  {project.badge && (
+                    <span className="project-hackathon-badge scrapbook-sticker">
+                      {project.badge}
+                    </span>
+                  )}
                 </div>
 
                 {/* Polaroid Visual Illustration Area */}
@@ -216,6 +235,18 @@ export default function Projects() {
                     </button>
 
                     <div className="project-link-placeholders">
+                      {project.id === 'streetsignal' && (
+                        <button
+                          type="button"
+                          className="btn-project-cert"
+                          onClick={() => setShowHacktoberfestModal(true)}
+                          title="View Hacktoberfest Certificate"
+                          aria-label="View Hacktoberfest Certificate"
+                        >
+                          <span className="cert-btn-icon">📜</span>
+                          <span>View Certificate</span>
+                        </button>
+                      )}
                       <a 
                         href="https://github.com/vedikaydv"
                         target="_blank"
@@ -382,11 +413,102 @@ export default function Projects() {
                 ))}
               </div>
 
+              {selectedProject.id === 'streetsignal' && (
+                <div style={{ marginTop: '16px', display: 'flex', gap: '10px' }}>
+                  <button
+                    type="button"
+                    className="btn-project-cert"
+                    onClick={() => {
+                      setSelectedProject(null);
+                      setShowHacktoberfestModal(true);
+                    }}
+                  >
+                    <span className="cert-btn-icon">📜</span>
+                    <span>View Hacktoberfest Certificate</span>
+                  </button>
+                </div>
+              )}
+
               <div className="modal-footer-notice">
                 <span className="handwritten">
                   💡 Designed with urban civic engagement and rapid clustering in mind.
                 </span>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Hacktoberfest Certificate Modal */}
+      {showHacktoberfestModal && (
+        <div 
+          className="project-modal-backdrop" 
+          onClick={() => setShowHacktoberfestModal(false)}
+        >
+          <div 
+            className="project-modal-card paper-card cert-modal-card" 
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="hf-modal-title"
+          >
+            <div className="washi-tape-strip tape-top-center"></div>
+            
+            <button 
+              className="modal-close-btn" 
+              onClick={() => setShowHacktoberfestModal(false)}
+              aria-label="Close certificate modal"
+            >
+              ✕
+            </button>
+
+            <div className="modal-header">
+              <span className="scrapbook-sticker cert-tier-badge">🏆 HACKTOBERFEST HACKATHON</span>
+              <h3 id="hf-modal-title" className="modal-title">Hacktoberfest Certificate</h3>
+              <p className="modal-text" style={{ marginTop: '6px' }}>
+                Certificate awarded to <strong>Vedika Yadav</strong> in recognition of building and contributing <strong>StreetSignal</strong> during the Hacktoberfest hackathon.
+              </p>
+            </div>
+
+            <div className="certificate-item paper-card">
+              <div className="cert-badge-row">
+                <span className="scrapbook-sticker">✦ OFFICIAL CERTIFICATE</span>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                  <a 
+                    href="/certificates/hacktoberfest.pdf" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="cert-zoom-btn handwritten"
+                  >
+                    Open PDF ↗
+                  </a>
+                  <a 
+                    href="/certificates/hacktoberfest.png" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="cert-zoom-btn handwritten"
+                  >
+                    View Full Size ↗
+                  </a>
+                </div>
+              </div>
+              <div className="certificate-img-wrapper">
+                <img 
+                  src="/certificates/hacktoberfest.png" 
+                  alt="Hacktoberfest certificate – Vedika Yadav"
+                  className="certificate-image"
+                  loading="lazy"
+                />
+              </div>
+              <p className="cert-caption handwritten">
+                ~ Certificate of Completion • Hacktoberfest • Vedika Yadav 💙
+              </p>
+            </div>
+
+            <div className="modal-footer-notice" style={{ marginTop: '20px' }}>
+              <span className="handwritten">
+                💡 Built and contributed during the Hacktoberfest civic engagement hackathon.
+              </span>
             </div>
           </div>
         </div>
